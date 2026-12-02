@@ -2,7 +2,7 @@
 from openai import OpenAI
 
 # CHAVE DIRETO NO CÓDIGO (Apenas para teste)
-DEEPSEEK_API_KEY = "" 
+DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY", "")
 
 client = OpenAI(
     api_key=DEEPSEEK_API_KEY,
