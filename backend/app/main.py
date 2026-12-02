@@ -1,3 +1,4 @@
+# backend/app/main.py
 import os
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -29,10 +30,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-
-# ============================================================
-# Exception handler: garante headers de CORS mesmo em erro 500
-# ============================================================
 @app.exception_handler(Exception)
 async def catch_all_exception(request: Request, exc: Exception):
     origin = request.headers.get("origin", "*")
@@ -46,13 +43,12 @@ async def catch_all_exception(request: Request, exc: Exception):
         },
     )
 
-
+# Registrando as rotas
 app.include_router(clean.router)
 app.include_router(upload.router)
 app.include_router(abnt.router)
 app.include_router(validation.router)
 app.include_router(convert.router)
-
 
 @app.get("/")
 def health_check():
